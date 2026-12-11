@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_taxi_trips
+    description: "2022 纽约黄色出租车行程：staging 清洗表，贴源字段规整后供 core 层使用"
+    columns:
+      - name: vendor_id
+        description: "供应商ID（1=CMT, 2=VTS）"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2]
+      - name: pickup_datetime
+        description: "上车时间"
+        tests:
+          - not_null
+      - name: dropoff_datetime
+        description: "下车时间"
+        tests:
+          - not_null
+      - name: pickup_location_id
+        description: "上车区域ID"
+        tests:
+          - relationships:
+              to: ref('location_dim')
+              field: location_id
+      - name: dropoff_location_id
+        description: "下车区域ID"
+      - name: passenger_count
+        description: "乘客数"
+        tests:
+          - not_null
+      - name: trip_distance
+        description: "行驶里程（英里）"
+      - name: fare_amount
+        description: "车费（美元）"
+        tests:
+          - not_null
+      - name: tip_amount
+        description: "小费（美元）"
+      - name: total_amount
+        description: "合计金额（美元）"
+        tests:
+          - not_null

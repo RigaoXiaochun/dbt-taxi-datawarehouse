@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: dws_daily_zone_trips
+    description: "DWS 日区域汇总：一行 = 上车日期 × 上车区域，轻度聚合指标"
+    columns:
+      - name: trip_date
+        description: "上车日期"
+        tests:
+          - not_null
+      - name: pickup_location_id
+        description: "上车区域ID"
+        tests:
+          - not_null
+      - name: trip_cnt
+        description: "行程单量"
+        tests:
+          - not_null
+      - name: total_revenue
+        description: "区域当日总营收（美元）"
+      - name: avg_distance
+        description: "平均行驶里程（英里）"
+      - name: avg_tip
+        description: "平均小费（美元）"
+  - name: dws_daily_trip_summary
+    description: "DWS 按日汇总（增量模型演示）：一行 = 一个上车日期，增量追加、主键去重"
+    columns:
+      - name: trip_date
+        description: "上车日期"
+        tests:
+          - not_null
+          - unique
+      - name: trip_cnt
+        description: "当日行程单量"
+      - name: total_revenue
+        description: "当日总营收（美元）"
+      - name: avg_fare
+        description: "当日平均车费（美元）"

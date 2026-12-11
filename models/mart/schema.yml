@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: mart_zone_revenue
+    description: "Mart 区域营收宽表：一行 = 一个上车区域，含排名、累计营收、营收占比"
+    columns:
+      - name: pickup_location_id
+        description: "上车区域ID"
+        tests:
+          - not_null
+          - unique
+      - name: total_trips
+        description: "区域总单量"
+      - name: total_revenue
+        description: "区域总营收（美元）"
+      - name: avg_distance
+        description: "平均里程（英里）"
+      - name: avg_tip
+        description: "平均小费（美元）"
+      - name: cnt_rank
+        description: "按单量排名（ROW_NUMBER）"
+      - name: revenue_rank
+        description: "按营收排名（RANK）"
+      - name: cum_revenue
+        description: "按营收降序累计营收"
+      - name: revenue_share
+        description: "区域营收占比（0~1）"

@@ -1,0 +1,15 @@
+target/
+dbt_packages/
+dbt_internal_packages/
+logs/
+
+# 本地 DuckDB 库文件
+*.duckdb
+*.duckdb.wal
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 个人编辑器配置（本机解释器路径等不入库）
+.vscode/

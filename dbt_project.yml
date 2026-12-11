@@ -1,0 +1,36 @@
+
+# 项目名：只能用小写字母 + 下划线
+name: 'dbt_learn'
+version: '1.0.0'
+
+# 连接的 profile（配置在 ~/.dbt/profiles.yml，本地 DuckDB，无账号密码）
+profile: 'dbt_learn'
+
+# 各类文件目录
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # `dbt clean` 会删除的目录
+  - "target"
+  - "dbt_packages"
+  - "logs"
+
+
+# ─────────────────────────────────────────────
+# 模型分层与物化默认值（可被模型内 {{ config(...) }} 覆盖）
+#   staging（DWD 明细）：视图，一行一笔原始业务记录
+#   dws   （DWS 汇总）：表，按主题/维度轻度聚合
+#   mart  （ADS 集市）：表，面向分析的宽表，可带排名/占比等加工
+# ─────────────────────────────────────────────
+models:
+  dbt_learn:
+    staging:
+      +materialized: view
+    dws:
+      +materialized: table
+    mart:
+      +materialized: table

@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: taxi
+    description: "出租车贴源数据（本地为种子 CSV；现场替换为上游数仓表）"
+    schema: main
+    tables:
+      - name: yellow_trips_sample
+        description: "行程明细原始数据，一行一笔行程"
+        loaded_at_field: loaded_at          # 记录数据加载时间的字段
+        freshness:
+          warn_after: {count: 1, period: hour}   # 超 1 小时未更新 → 警告
+          error_after: {count: 6, period: hour}  # 超 6 小时未更新 → 报错
+      - name: location_dim
+        description: "区域维度表：location_id / zone_name / borough"
+        loaded_at_field: loaded_at
+        freshness:
+          warn_after: {count: 1, period: day}
+          error_after: {count: 3, period: day}

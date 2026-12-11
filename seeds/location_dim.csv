@@ -1,0 +1,9 @@
+location_id,zone_name,borough,loaded_at
+48,Upper East Side,Manhattan,2026-12-11 13:00:00
+79,Harlem,Manhattan,2026-12-11 13:00:00
+100,Midtown,Manhattan,2026-12-11 13:00:00
+132,Battery Park,Manhattan,2026-12-11 13:00:00
+161,JFK Area,Queens,2026-12-11 13:00:00
+230,Brooklyn Heights,Brooklyn,2026-12-11 13:00:00
+236,Astoria,Queens,2026-12-11 13:00:00
+999,Unknown Zone,Unknown,2026-12-11 13:00:00
